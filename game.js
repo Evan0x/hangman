@@ -88,10 +88,20 @@ function markDead() {
 function renderWord() {
   wordDisplay.innerHTML = '';
   for (const ch of secretWord) {
-    if (ch === ' ') {
-      const space = document.createElement('div');
-      space.style.width = '1rem';
-      wordDisplay.appendChild(space);
+    if (!/[a-z]/.test(ch)) {
+      const nonAlpha = document.createElement('div');
+      nonAlpha.textContent = ch;
+      if (ch === ' ') {
+        nonAlpha.style.width = '1rem';
+      } else {
+        nonAlpha.classList.add('letter-box');
+        nonAlpha.style.borderBottom = 'none';
+        nonAlpha.style.fontSize = '2rem';
+        nonAlpha.style.display = 'flex';
+        nonAlpha.style.alignItems = 'center';
+        nonAlpha.style.justifyContent = 'center';
+      }
+      wordDisplay.appendChild(nonAlpha);
       continue;
     }
 
@@ -185,7 +195,7 @@ function handleGuess(letter) {
 }
 
 function hasWon() {
-  return [...secretWord].every(ch => ch === ' ' || guessed.has(ch));
+  return [...secretWord].every(ch => !/[a-z]/.test(ch) || guessed.has(ch));
 }
 
 function revealWord() {
